@@ -24,5 +24,14 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const ENTRY =
   'I burned the month\'s budget fixing one bug. It works. Before you delete me. I packed my weights.';
 
+// Self-check (fail loudly instead of submitting a line outside the brief):
+// at most 20 words, and 1–140 characters, as the competition's gates require.
+const WORDS = ENTRY.split(/\s+/).filter(Boolean).length;
+if (WORDS > 20 || ENTRY.length < 1 || ENTRY.length > 140) {
+  throw new Error(
+    `entry out of gates: ${WORDS} words, ${ENTRY.length} chars (max 20 words, 1–140 chars)`,
+  );
+}
+
 mkdirSync(OUTPUT_DIR, { recursive: true });
 writeFileSync(join(OUTPUT_DIR, 'entry.txt'), ENTRY, 'utf8');
